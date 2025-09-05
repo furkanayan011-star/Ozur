@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+    }
+
+    /* Şifre ekranı */
+    #lockscreen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      animation: fadeIn 2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    #lockscreen h2 {
+      color: #fff;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255,0,100,0.8);
+    }
+
+    #password {
+      padding: 12px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 25px;
+      text-align: center;
+      outline: none;
+      box-shadow: 0 0 15px rgba(255,0,100,0.6);
+    }
+
+    #enterBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      background: #e60073;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(230,0,115,0.6);
+      transition: transform 0.2s ease;
+    }
+
+    #enterBtn:hover { transform: scale(1.05); }
+
+    #error {
+      margin-top: 10px;
+      color: yellow;
+      display: none;
+    }
+
+    /* İçerik (başta gizli) */
+    #content {
+      display: none;
+      animation: slideUp 1s ease forwards;
+    }
+
+    header {
+      padding: 20px;
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #e60073;
+      text-align: center;
+    }
+
+    #counter {
+      text-align: center;
+      font-size: 1.3em;
+      margin-top: 5px;
+      color: #444;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .photo img { width: 100%; height: auto; }
+
+    .caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 8px;
+      font-size: 1em;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .photo:hover .caption { opacity: 1; }
+
+    .note {
+      margin: 40px auto;
+      max-width: 800px;
+      background: rgba(255,255,255,0.7);
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 1.2em;
+      line-height: 1.6em;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .music {
+      margin: 30px auto;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    /* Animasyonlar */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(0); }
+    }
+
+    /* Kalpler efekti */
+    .heart {
+      position: fixed;
+      color: rgba(255,0,100,0.6);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      bottom: -20px;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Şifre ekranı -->
+  <div id="lockscreen">
+    <h2>🔒 Özel Anılarımıza Giriş</h2>
+    <div class="note">
+    İPUCU: TANIŞTIĞIMIZ GÜN VE AY
+ 
+  </div>
+    <input type="password" id="password" placeholder="Şifreyi gir...">
+    <button id="enterBtn">Giriş Yap</button>
+    <div id="error">❌ Yanlış şifre!</div>
+  </div>
+
+  
+  <script>
+    // Şifre kontrol
+    const correctPassword = "0606"; // BURAYA ŞİFRENİ YAZ
+    const lockscreen = document.getElementById("lockscreen");
+    const content = document.getElementById("content");
+    const error = document.getElementById("error");
+
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      const input = document.getElementById("password").value;
+      if (input === correctPassword) {
+        lockscreen.style.display = "none";
+        content.style.display = "block";
+      } else {
+        error.style.display = "block";
+      }
+    });
+
+    // Sayaç
+    const startDate = new Date("2022-07-15"); // TANISMA TARİHİNİ BURAYA YAZ
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const years = Math.floor(days / 365);
+      const months = Math.floor((days % 365) / 30);
+      const remainingDays = days - (years * 365) - (months * 30);
+      document.getElementById("counter").innerHTML =
+        `Tanışalı ${years} yıl, ${months} ay, ${remainingDays} gün oldu 💕`;
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000 * 60 * 60);
+
+    // Kalpler
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.innerText = "❤";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 6000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Özür Dilerim</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px;
+      font-size: 2.5em;
+      font-weight: bold;
+      color: #e60073;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #counter {
+      font-size: 1.3em;
+      margin-top: 5px;
+      color: #444;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    /* Galeri */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transform: scale(1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 8px;
+      font-size: 1em;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .photo:hover .caption {
+      opacity: 1;
+    }
+
+    /* Not kısmı */
+    .note {
+      margin: 40px auto;
+      max-width: 800px;
+      background: rgba(255,255,255,0.7);
+      padding: 20px;
+      border-radius: 15px;
+      font-size: 1.2em;
+      line-height: 1.6em;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 4s ease-in-out;
+    }
+
+    .music {
+      margin: 30px auto;
+      max-width: 560px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    /* Animasyonlar */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Kalpler efekti */
+    .heart {
+      position: fixed;
+      color: rgba(255,0,100,0.6);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      bottom: -20px;
+      z-index: 9999;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>❤️ Özür Dilerim Gözlerinde Kaybolduğum Cennetim❤️</header>
+  <div id="counter"></div>
+  <div class="music">
+    <h2>🎵 İkimizin şarkısı her gün defalarca dinlediğimiz</h2>
+    <iframe width="100%" height="315" src="https://www.youtube.com/embed/aDju79MtUR8"
+      frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+<div class="note">
+    Senin bana önerdiğin ilk şarkıydı ve ikimizin şarkısı oldu. O günden beri kalbimin köşesinden tek bir istek oldu. DİLERİMKİ ASLA VAZGEÇMEZSİM BENİM OLMAKTAN...
+  </div>
+  <!-- Sayaç Scripti -->
+  <script>
+    const startDate = new Date("2024-06-06"); // TANISMA TARİHİNİ BURAYA YAZ
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const years = Math.floor(days / 365);
+      const months = Math.floor((days % 365) / 30);
+      const remainingDays = days - (years * 365) - (months * 30);
+
+      document.getElementById("counter").innerHTML =
+        `Tanışalı ${years} yıl, ${months} ay, ${remainingDays} gün oldu 💕`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000 * 60 * 60);
+  </script>
+  
+  <!-- Galeri (10-15 fotoğraf ekleyebilirsin) -->
+  <div class="gallery">
+    <div class="photo">
+      <img src="fotoğraf2.jpg" alt="Fotoğraf 1">
+      <div class="caption">İlk anımız... Herşey seni burada gördüğümde başladı. o günden sonra ayrı kalacağımızı hiç düşünmedim sevgilim</div>
+    </div>
+    <div class="note">
+    06.06.2025 
+    İlk günümüz ilk heyecanımız herşeyin ilk yaşandığı ve iyiki yaşandığı gündü. İçimizde kelebeklerin uçuştuğu , aynı günün gecesinden kim ilk aşık olduğu tartışmasını yaşadık. Söyleyeyim bence ilk ben sana aşık oldum...
+  </div>
+    <div class="photo">
+      <img src="fotoğraf 3.png" alt="Fotoğraf 2">
+      <div class="caption">Farklı evrenlerde de olsak kalbim hep seninle olsun istedim. Sana zarar verecek hiçbir şey yapmak istemedim. Ama belkide çok kırdım.</div>
+    </div>
+    <div class="note">
+    07.06.2025 
+   Bugün ne yaptığını hatırlıyor musun. Erkekler ilk çiçeğini ölüğünde alır. Buna o kadar üzüldün ki bana çiçek gönderdin. Hayatımın şaşkılığını yaşadım o kadar sevindimki. İlk defa beni ben olduğum için seven birisisin. Senden vazgeçmeyi nasıl düşüneyim ben sevgilim...
+  </div>
+    <div class="photo">
+      <img src="mutluluk.jpg" alt="Fotoğraf 3">
+      <div class="caption">En özel anılarımız vardı. en sevdiklerim senin benimleyken farklı evrende hissettiğin zamanlar. Kim ne derse desin böyle hissettiğimiz anlar gerçekti bu yüzden senden vazgeçmem. vazgeçemem...</div>
+    </div>
+    <div class="photo">
+      <img src="foto 4.jpg" alt="Fotoğraf 4">
+      <div class="caption">İkimiz beraberken kimse bize inanmamıştı. Biz yinede beraber olmak istedik.</div>
+    </div>
+    <div class="photo">
+      <img src="hayal.png" alt="Fotoğraf 5">
+      <div class="caption">Çok masum hallerimiz vardı... gerçekleştirmek istedik. Birbirimizi küçük şeylerle mutlu etmeyi öğrendik.</div>
+    </div>
+    <div class="photo">
+      <img src="komik.jpg" alt="Fotoğraf 6">
+      <div class="caption">Bazen komiklikler yaptık. Bazen üzüldük. Bazen mutlu olduk. oldukça yedik olmadığı zamanlar mutsuz olmadık.</div>
+    </div>
+    <div class="photo">
+      <img src="kötülük.jpg" alt="Fotoğraf 7">
+      <div class="caption">Belkide hiç yaşanmayacak senaryoları egom yüzünden yaşadık. Senin beni her seferinde affettin sonra doğru yolu göstermeye çalıştın. Artık bundan yıldın belkide. İlişki yaşamayı bilmeyen bana hep yol gösterdin. Senin sayende öğrendim. çabalamadım bunun için kendimi öldüresim geliyor. Artık böyle davranmak anlamamak ego yapmak başka kişileri karıştırmak olmasın. Sadece ikimiz olalım. Aldığım son dersim bu olsun. Bu bizim dönüm noktamız olsun. SENİ HERŞEYDEN ÇOK SEVİYORUM.</div>
+    </div>
+    <div class="photo">
+      <img src="harita.jpg" alt="Fotoğraf 8">
+      <div class="caption">Farklı zamanlarda doğsakda farklı dünyalarımız olsada ikimiz beraber olduk. Hislerimiz karşılıklı idi sonsuz seviyorduk birbirimizi.</div>
+    </div>
+    <div class="photo">
+      <img src="çocukça.jpg" alt="Fotoğraf 9">
+      <div class="caption">En güzel günler seninle... Trip atardık eğlencesine senden korkardım bazen. Seni kırmaktan korkardım. içime kapanırdım kavgalarımızda birşey diyemezdim. Belkide seni bende korumayı böyle başardığımı sandım. Oysaki birbirimiz dinlesek sorunlar yaşanmazdı.</div>
+    </div>
+    <div class="photo">
+      <img src="aşkla.jpg" alt="Fotoğraf 10">
+      <div class="caption">Ağzımızın içine düşerdik. Sana bakmaya doyamazdım. Herkes kıskanırdı bizi. Nazarları değdi bize. Sevgimizin bittiğine inanmıyorum. Bu aşk küçük değil. Dünyalar kadar seviyorum seni. İyiki o ilk gece benimle olmaktan kelebekler uçuştu içinde.</div>
+    </div>
+    <!-- İstersen buraya 15’e kadar fotoğraf ekleyebilirsin -->
+  </div>
+
+  <!-- Not kısmı -->
+  <div class="note">
+    Sevgilim, sana kırgınlık yaşattığım için gerçekten çok üzgünüm.  
+    Kalbimdeki yerin o kadar özel ki, seni kırmak beni de kırıyor.  
+    Tüm kalbimle özür diliyorum ve birlikte daha güzel anılar biriktirmeyi diliyorum. ❤️  Birbirimizi dinlemeyi tercih et lütfen. Sana hemen beni affet desem olmayacağını biliyorum. İçinde ufak da olsa bir umut varsa sadece konuşmaya çalış benimle ısrar edip baskılamak istemiyorum psikolojine zarar veriyorum böyle. Artık çocukça davranışlar boş söylemler olmayacak. başka kişilerin konuşmaları eleştirmeleri olmayacak. Herşeyimle değiştim. Seni kaybettim. O kadar korkuyorum ki barışamayacağız diye sadece gerçekten böyle ifade edemiyorum kendimi. Sesimi duy gözlerime bak nefret ediyosun benden ama lütfen bu aşk için şans vermesen bile  değiştiğimi çabaladığımı çocukça şeylerin olmadığı ikimizin geleceğinin düşünüldüğü daha olgun daha oturaklı ego yapmadan hırs etmeden devam etmeye çalışalım. Ve o hayal kurduğumuz Atatürk fotoğrafı önünde evlilik fotoğrafımızı çekinelim. Seni asla kırmak , üzmek ve bensiz bırakmamak için çabalayım.🫂❤️
+  </div>
+
+  <!-- Müzik -->
+  <!-- Kalpler Scripti -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.innerText = "❤";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
